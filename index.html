@@ -228,6 +228,68 @@ footer a:hover{color:var(--ink)}
 <footer class="mono"><span>© 2026 Bilal Abu Hamdia</span><a href="#top">Back to top ↑</a></footer>
 </div>
 
+<style>
+:root{--navy:#0b3a6f;--blue:#1b5fae;--orange:#f2711c;--tint:#eef4fb;--card:#f3f7fc;--line:#dce5f0}
+header{background:rgba(255,255,255,.92)}
+.logo sup{color:var(--orange)}
+nav a:hover,nav a:focus-visible{color:var(--navy);background:var(--tint)}
+.hbtn{background:var(--navy)}
+.hlink{border-color:var(--navy);color:var(--navy)}
+.hlink:hover,.hlink:focus-visible{background:var(--tint)}
+.hero{background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(27,95,174,.16),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px,#fff;background-blend-mode:normal;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,#fff);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.ava{border:4px solid #fff;box-shadow:0 0 0 3px var(--orange),0 12px 30px rgba(11,58,111,.25)}
+.hero h1{color:var(--navy)}
+.hero .role{color:var(--blue);font-weight:500}
+.meta svg{stroke:var(--orange)}
+.cta{background:var(--navy);transition:transform .15s,background .15s}
+.cta:hover{background:var(--blue);transform:translateY(-2px)}
+.cta.alt{background:#fff;color:var(--navy);border:2px solid var(--orange)}
+.cta.alt:hover{background:var(--orange);color:#fff}
+.marquee{background:var(--navy);border:0}
+.track span{color:#fff}
+.track span::after{background:var(--orange)}
+.rail{background:var(--line)}
+.rail i{background:linear-gradient(var(--blue),var(--orange))}
+.row::before{background:var(--orange);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--orange)}
+.lab{border-color:var(--navy);color:var(--navy);font-weight:500}
+.lab::before{background:var(--orange)}
+.box{background:var(--card);border:1px solid var(--line)}
+.links a{color:var(--navy)}
+.links svg{stroke:var(--orange)}
+.stats b{color:var(--orange)}
+.chips span{background:#fff;border-color:#c9d8ea;color:var(--navy)}
+.sgrp h3{color:var(--blue)}
+.ent .when{color:var(--orange)}
+.ent h3{color:var(--navy)}
+#projects{background:var(--tint)}
+#projects .lab{background:#fff}
+.pc{background:#fff;border-radius:14px;padding:14px 14px 20px;box-shadow:0 1px 3px rgba(11,58,111,.08);transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(11,58,111,.16)}
+.pc .when{color:var(--orange)}
+.pc h3{color:var(--navy)}
+.pc .out b{color:var(--orange)}
+.pc.wide{padding:18px}
+.specs{background:var(--line);border-color:var(--line)}
+.specs dt{color:var(--blue)}
+.pic2 figcaption{background:var(--tint);color:var(--navy)}
+#contact{background:linear-gradient(135deg,var(--navy),#0e4c91);color:#fff;border:0}
+#contact h2{color:#fff}
+#contact>p{color:#d6e3f3}
+#contact p.mono{color:#d6e3f3}
+#contact .cta{background:var(--orange)}
+#contact .cta:hover{background:#ff8a3d}
+#contact .cta.alt{background:transparent;color:#fff;border-color:#fff}
+#contact .cta.alt:hover{background:#fff;color:var(--navy)}
+.cform{background:#fff;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.cform h3{color:var(--navy)}
+.cform button.cta{background:var(--orange)}
+.fgrid input:focus-visible,.fgrid textarea:focus-visible{outline-color:var(--blue)}
+footer{background:#082c55;color:#b9cbe2;border:0}
+footer a:hover{color:#fff}
+.frame{border-color:var(--line)}
+</style>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
