@@ -53,42 +53,40 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
 
 <style>
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--black);overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:url(hero.jpg) 70% 60%/cover no-repeat;transform:scale(1.08);animation:zoom 14s ease-out forwards}
-@keyframes zoom{to{transform:scale(1)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,12,13,.94) 0%,rgba(12,12,13,.75) 42%,rgba(12,12,13,.15) 100%),linear-gradient(0deg,rgba(12,12,13,.9) 0%,transparent 45%)}
+.hero{background:radial-gradient(ellipse 55% 70% at 72% 55%,rgba(213,0,28,.22),transparent 65%),radial-gradient(ellipse 40% 50% at 75% 40%,rgba(255,255,255,.08),transparent 70%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/56px 56px,var(--black)}
+.hero .me{position:absolute;z-index:1;right:max(0px,calc((100vw - 1240px)/2));bottom:0;height:min(92%,880px);width:auto;max-width:none;animation:rise 1.2s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero::before{content:"";position:absolute;inset:auto 0 0;height:22%;z-index:2;background:linear-gradient(0deg,rgba(12,12,13,.95),transparent);pointer-events:none}
 .hero .eyebrow,#work .eyebrow,#experience .eyebrow{color:#ff5a68}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:clamp(48px,8vh,96px)}
+.hero .wrap{position:relative;z-index:3;width:100%;padding-top:120px;padding-bottom:clamp(48px,8vh,96px)}
 .hero h1{font-size:clamp(48px,9.5vw,132px);font-weight:800;font-stretch:118%;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;max-width:11ch}
 .hero .lead{font-size:clamp(18px,2vw,22px);color:#d9dbe0;max-width:44ch;margin:24px 0 36px}
 .hero .btns{display:flex;flex-wrap:wrap;gap:14px}
-.hero .cap{position:absolute;z-index:2;right:clamp(20px,4vw,48px);bottom:clamp(24px,4vh,40px);font-size:13px;color:#9da0a7;max-width:260px;text-align:end}
-@media(max-width:860px){.hero .cap{display:none}}
+@media(max-width:860px){.hero{flex-direction:column;align-items:stretch;justify-content:flex-end}.hero .me{position:relative;right:auto;bottom:auto;display:block;height:auto;width:min(72%,340px);margin:110px auto 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.hero .wrap{padding-top:0;margin-top:-40px}.hero::before{display:none}}
 </style>
 <section class="hero" id="top">
-  <div class="bg" role="img" aria-label="The Smart Tire Pressure Optimization System prototype mounted on a wheel"></div>
+  <img class="me" src="me.webp" alt="Bilal Abu Hamdia" width="1080" height="1600">
   <div class="wrap">
     <div class="eyebrow">Automotive engineer · Ontario Tech University, 2026</div>
     <h1>Bilal Abu Hamdia</h1>
     <p class="lead">Mechanical design from CAD model through FEA to a working, road-tested prototype.</p>
     <div class="btns"><a class="btn solid" href="#work">View my work</a><a class="btn ghost" href="Bilal_Abu_Hamdia_Resume.pdf" download target="_blank" rel="noopener">Download CV</a></div>
   </div>
-  <div class="cap">Smart Tire Pressure Optimization System, capstone prototype</div>
 </section>
 
 <style>
 .stats{border-bottom:1px solid var(--line)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .stats div{padding:clamp(28px,4vw,48px) 20px clamp(28px,4vw,48px) 0}
 .stats div+div{border-inline-start:1px solid var(--line);padding-inline-start:clamp(16px,3vw,36px)}
 .stats b{display:block;font:800 clamp(38px,5.4vw,68px)/1 Archivo,sans-serif;font-stretch:115%}
 .stats b em{font-style:normal;color:var(--red);font-size:.5em;margin-inline-start:4px}
 .stats span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
-@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-inline-start:0;padding-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:600px){.stats .wrap{grid-template-columns:minmax(0,1fr)}.stats div+div{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line)}}
 </style>
 <section class="stats" aria-label="Highlights"><div class="wrap">
   <div class="rv"><b>3</b><span>Engineering projects, concept to validation</span></div>
   <div class="rv"><b>1<em>×</em></b><span>Best Design Award winner</span></div>
-  <div class="rv"><b>110<em> km/h</em></b><span>Top road-test speed for my capstone</span></div>
   <div class="rv"><b>100<em>+</em></b><span>Vehicles managed at Best Motors</span></div>
 </div></section>
 
@@ -243,13 +241,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const art={};
 const projects=[
- {t:'Smart Tire Pressure Optimization System',k:'Capstone',a:'tire',img:'capstone.jpg',img2:'render.png',alt2:'Exploded CAD view of the tire pressure system: lug subassembly, pneumatic line, base, mechatronics, air intake, cover and cover fasteners mounted to the wheel',alt:'Bilal and a teammate beside the Smart Tire Pressure Optimization System prototype and project poster at the Ontario Tech capstone showcase',when:'Sep 2025 – Jun 2026',wide:true,d:'In Ontario, over 42% of motor vehicle accidents are linked to poor tire pressure maintenance, and only 24% of Canadians surveyed check their tires monthly as recommended. We built a bolt-on system that keeps a tire at the right pressure automatically. A pressure sensor feeds an Arduino controller, and when pressure drops below a preset minimum, a wheel-mounted compressor switches on and refills at up to 1 gal/min until it reaches the maximum. Our five-engineer team took it from four design concepts through fabrication and validation, supervised by Dr. Zeinab El-Sayegh. I modelled the compressors, sensors and controls in SolidWorks and coordinated the mechanical, electrical and control integration. The unit mounts with OEM lugs fitted with welded M10 fine-thread rods, approved by Red Seal mechanics, so the vehicle needs no modifications and keeps its resale value.',o:'Delivered a <b>working system</b> that holds tire pressure within 10% of nominal, after resolving 3 critical design failure modes through root cause analysis and validating the structure with FEA before fabrication.',tools:['SolidWorks','FEA','Root cause analysis','Arduino','Prototyping'],
-  specs:[['Pressure control','Within 10% of nominal, 25–75 PSI range'],['Safety factor','3–5'],['Operating temperature','−35 °C to +35 °C'],['Size limit','Within a 250 in² wheel rim'],['Hardware','Pressure sensor, Arduino, motor driver, compressor, battery and fuse'],['Cost target','Under $450 CAD per tire'],['Road testing','10-minute continuous runs at 10–110 km/h, ACE facility'],['Durability','No cracks, internal damage or fastener issues; meets SAE J1561 high-speed tire test standards'],['Comfort','No excess vibration or run-out; meets ISO 2631 whole-body vibration standards']]},
+ {t:'Smart Tire Pressure Optimization System',k:'Capstone',a:'tire',img:'capstone.jpg',img2:'render.png',img3:'ace.jpg',alt3:'The tire pressure system mounted on a car wheel on the rolling road at the ACE climatic wind tunnel facility',alt2:'Exploded CAD view of the tire pressure system: lug subassembly, pneumatic line, base, mechatronics, air intake, cover and cover fasteners mounted to the wheel',alt:'Bilal and a teammate beside the Smart Tire Pressure Optimization System prototype and project poster at the Ontario Tech capstone showcase',when:'Sep 2025 – Jun 2026',wide:true,d:'In Ontario, over 42% of motor vehicle accidents are linked to poor tire pressure maintenance, and only 24% of Canadians surveyed check their tires monthly as recommended. We built a bolt-on system that keeps a tire at the right pressure automatically. A pressure sensor feeds an Arduino controller, and when pressure drops below a preset minimum, a wheel-mounted compressor switches on and refills at up to 1 gal/min until it reaches the maximum. Our five-engineer team took it from four design concepts through fabrication and validation, supervised by Dr. Zeinab El-Sayegh. I modelled the compressors, sensors and controls in SolidWorks and coordinated the mechanical, electrical and control integration. The unit mounts with OEM lugs fitted with welded M10 fine-thread rods, approved by Red Seal mechanics, so the vehicle needs no modifications and keeps its resale value. We road-tested the finished system on a production car at the ACE climatic wind tunnel facility at Ontario Tech University.',o:'Delivered a <b>working system</b> that holds tire pressure within 10% of nominal, after resolving 3 critical design failure modes through root cause analysis and validating the structure with FEA before fabrication.',tools:['SolidWorks','FEA','Root cause analysis','Arduino','Prototyping'],
+  specs:[['Pressure control','Within 10% of nominal, 25–75 PSI range'],['Safety factor','3–5'],['Operating temperature','−35 °C to +35 °C'],['Size limit','Within a 250 in² wheel rim'],['Hardware','Pressure sensor, Arduino, motor driver, compressor, battery and fuse'],['Cost target','Under $450 CAD per tire'],['Road testing','10-minute continuous runs at 10–110 km/h in the ACE climatic wind tunnel, Ontario Tech University'],['Durability','No cracks, internal damage or fastener issues; meets SAE J1561 high-speed tire test standards'],['Comfort','No excess vibration or run-out; meets ISO 2631 whole-body vibration standards']]},
  {t:'Assistive Extendable Arm',k:'Design',a:'arm',img:'arm.jpg',alt:'The Assistive Extendable Arm team holding the prototype in front of the Computer Aided Design Engineering Design Award screen at Ontario Tech University',when:'Sep – Dec 2024',d:'An extension, locking and joint assembly designed in Siemens NX. I used DFMEA to find failure modes and drive design changes, then validated the design with FEA, stress analysis and kinematic simulation.',o:'Won the <b>Best Design Award</b> (Creative Design & Application).',tools:['Siemens NX','DFMEA','Stress analysis','Kinematic simulation']},
  {t:'Adaptive Cruise Control Model',k:'Controls',a:'acc',img:'acc.png',fit:'contain',alt:'Bilal\'s Simulink model of the adaptive cruise control system, with the lead car, controller, pedal actuation and vehicle dynamics subsystems wired to a bank of scopes',when:'Jan – May 2024',d:'A closed-loop vehicle dynamics model that simulates automated acceleration, braking and control behaviour under varying driving conditions.',o:'Built in <b>MATLAB/Simulink</b> as a full closed-loop control model.',tools:['MATLAB','Simulink','Vehicle dynamics']}
 ];
 document.getElementById('projects').innerHTML=projects.map(p=>{
- const m=`<div class="media rv"><figure${p.fit?' class="fit"':''}><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></figure>${p.img2?`<figure><img src="${esc(p.img2)}" alt="${esc(p.alt2)}" loading="lazy"><figcaption>Exploded CAD assembly</figcaption></figure>`:''}</div>`;
+ const m=`<div class="media rv"><figure${p.fit?' class="fit"':''}><img src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy"></figure>${p.img2?`<figure><img src="${esc(p.img2)}" alt="${esc(p.alt2)}" loading="lazy"><figcaption>Exploded CAD assembly</figcaption></figure>`:''}${p.img3?`<figure><img src="${esc(p.img3)}" alt="${esc(p.alt3)}" loading="lazy"><figcaption>Road testing at the ACE climatic wind tunnel, Ontario Tech University</figcaption></figure>`:''}</div>`;
  const sp=p.specs?`<dl class="specs">${p.specs.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:'';
  return `<article class="proj">${m}<div class="txt rv"><div class="tag">${esc(p.k)} · ${esc(p.when)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="out">${p.o}</p>${sp}<div class="tools">${p.tools.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`}).join('');
 const skills=[
