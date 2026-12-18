@@ -281,7 +281,8 @@ form.addEventListener('submit',async e=>{
  data._template='table';data._captcha='false';data._replyto=data.email;
  btn.disabled=true;btn.textContent='Sending…';
  try{
-  const r=await fetch('https://formsubmit.co/ajax/bilal.mabuhamdia@yahoo.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
+  const r=await fetch('https://formsubmit.co/ajax/bilal.mabuhamdia@yahoo.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ac.signal});clearTimeout(to);
   const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'failed');
   form.reset();st.textContent="Thanks! Your message has been sent. I'll be in touch soon.";
