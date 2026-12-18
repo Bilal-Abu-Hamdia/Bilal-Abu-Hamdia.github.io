@@ -277,14 +277,15 @@ form.addEventListener('submit',async e=>{
  if(bad){st.textContent='Please fill in your name, a valid email and a message.';st.classList.add('err');bad.focus();return}
  const fd=new FormData(form);if(fd.get('_honey'))return;
  const data=Object.fromEntries(fd);delete data._honey;
- data._subject='Portfolio contact: '+(data.name||'')+(data.company?' ('+data.company+')':'');
- data._template='table';data._captcha='false';data._replyto=data.email;
+ data.access_key='6d543f7e-3867-4498-8f14-bc45866f71a0';
+ data.subject='Portfolio contact: '+(data.name||'')+(data.company?' ('+data.company+')':'');
+ data.from_name='Bilal Abu Hamdia Portfolio';data.replyto=data.email;
  btn.disabled=true;btn.textContent='Sending…';
  try{
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
-  const r=await fetch('https://formsubmit.co/ajax/bilal.mabuhamdia@yahoo.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ac.signal});clearTimeout(to);
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ac.signal});clearTimeout(to);
   const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'failed');
+  if(!r.ok||j.success!==true)throw new Error(j.message||'failed');
   form.reset();st.textContent="Thanks! Your message has been sent. I'll be in touch soon.";
  }catch(err){st.textContent='Sorry, that didn\'t send. Please email me at bilal.mabuhamdia@yahoo.com instead.';st.classList.add('err')}
  finally{btn.disabled=false;btn.textContent='Send'}
