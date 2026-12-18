@@ -184,6 +184,21 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card);outline:
 #contact p{color:var(--mute);max-width:48ch;margin:0 auto 30px;font-size:18px}
 .cbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .cta.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cform{max-width:720px;margin:56px auto 0;text-align:start;background:var(--card);border-radius:14px;padding:clamp(20px,4vw,36px)}
+.cform h3{font-size:22px;margin-bottom:20px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fgrid label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.fgrid .full{grid-column:1/-1}
+.fgrid input,.fgrid textarea{font:16px Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
+.fgrid textarea{resize:vertical}
+.fgrid input:focus-visible,.fgrid textarea:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.fgrid [aria-invalid=true]{border-color:#c62828}
+.cform button{margin-top:20px;border:0;cursor:pointer;font-size:14px}
+.cform button[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#contact .fmsg{margin:14px 0 0;max-width:none;font-size:15px;color:var(--ink);text-align:start}
+#contact .fmsg.err{color:#c62828}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute)}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
@@ -193,6 +208,20 @@ footer a:hover{color:var(--ink)}
   <p>I'm open to roles in automotive and mechanical design, product development, and testing and validation.</p>
   <div class="cbtns"><a class="cta mono" href="mailto:bilal.mabuhamdia@yahoo.com">Email me</a><a class="cta alt mono" href="https://www.linkedin.com/in/bilal-abu-hamdia">LinkedIn</a></div>
   <p class="mono" style="font-size:13px;margin:24px auto 0">bilal.mabuhamdia@yahoo.com</p>
+  <form id="cform" class="cform" novalidate>
+    <h3>Leave your details and I'll reach out</h3>
+    <div class="fgrid">
+      <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Company<input id="f-company" name="company" autocomplete="organization"></label>
+      <label>Role or position<input id="f-role" name="role" placeholder="e.g. Junior Design Engineer"></label>
+      <label class="full">Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Message<textarea id="f-msg" name="message" rows="5" required placeholder="Tell me about the role or how I can help"></textarea></label>
+    </div>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button type="submit" class="cta mono" id="f-send">Send</button>
+    <p class="fmsg" id="f-status" role="status" aria-live="polite"></p>
+  </form>
 </section>
 <footer class="mono"><span>© 2026 Bilal Abu Hamdia</span><a href="#top">Back to top ↑</a></footer>
 </div>
@@ -238,6 +267,25 @@ const ent=t=>`<div class="ent"><div class="when mono">${esc(t.w)}</div><h3>${esc
 const isLead=t=>/Director|Event Technical/.test(t.h);
 document.getElementById('exp').innerHTML=tl.filter(t=>!isLead(t)&&!/Bachelor/.test(t.h)).map(ent).join('');
 document.getElementById('lead').innerHTML=tl.filter(isLead).map(ent).join('');
+const form=document.getElementById('cform'),st=document.getElementById('f-status'),btn=document.getElementById('f-send');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();st.className='fmsg';
+ const req=['f-name','f-email','f-msg'];let bad=null;
+ req.forEach(id=>{const el=document.getElementById(id);const ok=el.value.trim()&&(el.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el});
+ if(bad){st.textContent='Please fill in your name, a valid email and a message.';st.classList.add('err');bad.focus();return}
+ const fd=new FormData(form);if(fd.get('_honey'))return;
+ const data=Object.fromEntries(fd);delete data._honey;
+ data._subject='Portfolio contact: '+(data.name||'')+(data.company?' ('+data.company+')':'');
+ data._template='table';data._captcha='false';data._replyto=data.email;
+ btn.disabled=true;btn.textContent='Sending…';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/bilal.mabuhamdia@yahoo.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'failed');
+  form.reset();st.textContent="Thanks! Your message has been sent. I'll be in touch soon.";
+ }catch(err){st.textContent='Sorry, that didn\'t send. Please email me at bilal.mabuhamdia@yahoo.com instead.';st.classList.add('err')}
+ finally{btn.disabled=false;btn.textContent='Send'}
+});
 const rows=document.getElementById('rows'),fill=document.getElementById('fill');
 const upd=()=>{const r=rows.getBoundingClientRect(),h=r.height,p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/h));fill.style.height=(p*100)+'%'};
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
