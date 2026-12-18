@@ -47,7 +47,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
 </style>
 <header id="hdr"><div class="wrap">
   <a class="logo" href="#top">Bilal Abu Hamdia<span>.</span></a>
-  <nav aria-label="Sections"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#education">Education</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   <a class="btn ghost" href="#contact">Get in touch</a>
 </div></header>
 
@@ -149,38 +149,6 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
 </div></section>
 
 <style>
-#experience{background:var(--black);color:#fff;padding:clamp(72px,10vw,128px) 0}
-#experience h2{margin-bottom:clamp(32px,5vw,56px)}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:28px 0;border-top:1px solid var(--dk-line)}
-.tl .when{color:var(--dk-mute);font-size:15px;font-weight:500}
-.tl h3{font-size:clamp(20px,2.2vw,26px);font-weight:700;font-stretch:105%}
-.tl .where{color:#ff5a68;font-weight:600;margin:6px 0 10px;font-size:15px}
-.tl p{margin:0;color:#c9cbd1;max-width:70ch}
-@media(max-width:700px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}}
-</style>
-<section id="experience"><div class="wrap">
-  <div class="rv"><div class="eyebrow">Career</div><h2>Experience and leadership</h2></div>
-  <ol class="tl" id="tl"></ol>
-</div></section>
-
-<style>
-#skills{background:var(--paper);padding:clamp(72px,10vw,120px) 0}
-#skills h2{margin-bottom:clamp(36px,5vw,56px)}
-.skg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-.sk{padding:22px 20px 0 0}
-.sk+.sk{padding-inline-start:20px;border-inline-start:1px solid var(--line)}
-.sk h3{font-size:18px;font-weight:700;font-stretch:108%;margin-bottom:14px}
-.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:#3a3c42}
-@media(max-width:1000px){.skg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.sk+.sk{border:0;padding-inline-start:0}}
-@media(max-width:520px){.skg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="skills"><div class="wrap">
-  <div class="rv"><div class="eyebrow">Toolkit</div><h2>Skills and tools</h2></div>
-  <div class="skg rv" id="skillgrid"></div>
-</div></section>
-
-<style>
 #work{background:var(--black);color:#fff;padding:clamp(72px,10vw,128px) 0}
 #work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(40px,6vw,72px)}
 #work .head p{color:var(--dk-mute);max-width:42ch;margin:0;font-size:17px}
@@ -210,6 +178,38 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
 <section id="work"><div class="wrap">
   <div class="head rv"><div><div class="eyebrow">Selected work</div><h2>Engineering projects</h2></div><p>Design, analysis and controls work from Ontario Tech, from an award-winning assembly to a road-tested capstone.</p></div>
   <div id="projects"></div>
+</div></section>
+
+<style>
+#skills{background:var(--paper);padding:clamp(72px,10vw,120px) 0}
+#skills h2{margin-bottom:clamp(36px,5vw,56px)}
+.skg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.sk{padding:22px 20px 0 0}
+.sk+.sk{padding-inline-start:20px;border-inline-start:1px solid var(--line)}
+.sk h3{font-size:18px;font-weight:700;font-stretch:108%;margin-bottom:14px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:#3a3c42}
+@media(max-width:1000px){.skg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.sk+.sk{border:0;padding-inline-start:0}}
+@media(max-width:520px){.skg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Toolkit</div><h2>Skills and tools</h2></div>
+  <div class="skg rv" id="skillgrid"></div>
+</div></section>
+
+<style>
+#experience{background:var(--black);color:#fff;padding:clamp(72px,10vw,128px) 0}
+#experience h2{margin-bottom:clamp(32px,5vw,56px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:28px 0;border-top:1px solid var(--dk-line)}
+.tl .when{color:var(--dk-mute);font-size:15px;font-weight:500}
+.tl h3{font-size:clamp(20px,2.2vw,26px);font-weight:700;font-stretch:105%}
+.tl .where{color:#ff5a68;font-weight:600;margin:6px 0 10px;font-size:15px}
+.tl p{margin:0;color:#c9cbd1;max-width:70ch}
+@media(max-width:700px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="experience"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Career</div><h2>Experience and leadership</h2></div>
+  <ol class="tl" id="tl"></ol>
 </div></section>
 
 <style>
